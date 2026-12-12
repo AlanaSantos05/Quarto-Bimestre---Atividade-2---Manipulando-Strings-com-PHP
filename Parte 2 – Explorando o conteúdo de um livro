@@ -1,0 +1,92 @@
+<?php
+
+$livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+$minusculo = mb_strtolower($livro, "UTF-8");
+
+echo "\nQUESTÃO 6\n";
+echo "Bytes: " . strlen($livro) . "\n";
+echo "Caracteres: " . mb_strlen($livro) . "\n";
+
+echo "\nQUESTÃO 7\n";
+echo "Na codificação UTF-8, alguns caracteres ocupam mais de um byte.\n";
+
+echo "\nQUESTÃO 8\n";
+echo "Quebras de linha: " . substr_count($livro, "\n") . "\n";
+
+echo "\nQUESTÃO 9\n";
+echo '"Alice" aparece ' . substr_count($livro, "Alice") . " vezes.\n";
+
+echo "\nQUESTÃO 10\n";
+echo "Texto original: " . substr_count($livro, "alice") . "\n";
+echo "Texto minúsculo: " . substr_count($minusculo, "alice") . "\n";
+
+echo "\nQUESTÃO 11\n";
+echo "Ocorrências de mente: " . substr_count($minusculo, "mente") . "\n";
+
+echo "\nQUESTÃO 12\n";
+$palavras = ["rei", "gato", "a"];
+
+foreach ($palavras as $palavra) {
+    echo "\nPalavra: " . $palavra . "\n";
+    echo "substr_count: " . substr_count($minusculo, $palavra) . "\n";
+    echo "preg_match_all: " . preg_match_all("/\b$palavra\b/u", $minusculo) . "\n";
+}
+
+echo "\nQUESTÃO 13\n";
+$personagens = [
+    "Chapeleiro",
+    "Coelho",
+    "Gato",
+    "Lagarta",
+    "Duquesa",
+    "Lebre",
+    "Grifo",
+    "Tartaruga",
+];
+
+$resultados = [];
+
+foreach ($personagens as $personagem) {
+    $resultados[$personagem] = substr_count(
+        $minusculo,
+        mb_strtolower($personagem)
+    );
+}
+
+arsort($resultados);
+
+echo str_pad("Personagem", 20) . "Ocorrências\n";
+echo "--------------------------------\n";
+
+foreach ($resultados as $personagem => $quantidade) {
+    echo str_pad($personagem, 20);
+    echo number_format($quantidade, 0, ",", ".") . "\n";
+}
+
+echo "\nQUESTÃO 14\n";
+$palavras = preg_split("/[^\p{L}]+/u", $livro);
+$maior = "";
+
+foreach ($palavras as $palavra) {
+    if (mb_strlen($palavra) > mb_strlen($maior)) {
+        $maior = $palavra;
+    }
+}
+
+echo "Maior palavra: " . $maior . "\n";
+echo "Quantidade de letras: " . mb_strlen($maior) . "\n";
+
+echo "\nQUESTÃO 15\n";
+$exclamacoes = substr_count($livro, "!");
+$interrogacoes = substr_count($livro, "?");
+
+echo "Exclamações: " . $exclamacoes . "\n";
+echo "Interrogações: " . $interrogacoes . "\n";
+
+if ($exclamacoes > $interrogacoes) {
+    echo "O livro é mais exclamativo.\n";
+} elseif ($interrogacoes > $exclamacoes) {
+    echo "O livro é mais interrogativo.\n";
+} else {
+    echo "As quantidades são iguais.\n";
+}
